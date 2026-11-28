@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""
-CorridorKey GUI v2 (glass edition) - bento-layout front end for CorridorKey 2.0's infer.py.
-
-Drop next to infer.py in the CorridorKey2.0 repo and run with the repo's venv python:
-
-    pip install PyQt6
-    python corridorkey_gui.py
-
-Wraps `python infer.py ...` using only the README's documented flags (flags at
-their documented default are not passed). Preview uses ffmpeg to build a small
-proxy strip of frames - it is a scrub/preview aid, not a real-time player.
-"""
 from __future__ import annotations
 
 import codecs
@@ -40,7 +28,7 @@ from PyQt6.QtWidgets import (
 )
 
 FROZEN = bool(getattr(sys, "frozen", False))
-# As an .exe, the folder that holds the exe is the CorridorKey repo root (next to infer.py).
+
 ROOT = Path(sys.executable).resolve().parent if FROZEN else Path(__file__).resolve().parent
 INFER = ROOT / "infer.py"
 VIDEO_EXT = {".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v", ".mxf"}
@@ -57,8 +45,7 @@ ACCENTS = {
     "Rose": ("#ff5d8f", "#ffa36b"),
 }
 
-# Procedural wallpapers (used when no custom image is chosen).
-# glows: (x, y, radius, (r, g, b, a)) in 0..1 of the canvas.
+
 PRESETS = {
     "Ember": dict(base=("#0b0806", "#1c0f08"), beam=(255, 200, 140),
                   glows=[(0.12, 1.0, 0.75, (255, 106, 40, 170)), (0.95, 0.05, 0.65, (255, 196, 70, 120)),
