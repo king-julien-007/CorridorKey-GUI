@@ -1,8 +1,5 @@
 @echo off
 setlocal
-REM ===== Build CorridorKey.exe =====
-REM Put this .bat, corridorkey_gui.py and corridorkey.ico in the CorridorKey2.0 repo root
-REM (the folder that contains infer.py), then double-click this file.
 cd /d "%~dp0"
 
 set "PY=python"
